@@ -6,98 +6,92 @@ const years = [2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031,
 
 // Geographies with their region grouping
 const regions = {
-  "North America": ["U.S.", "Canada"],
-  "Europe": ["U.K.", "Germany", "Italy", "France", "Spain", "Russia", "Rest of Europe"],
-  "Asia Pacific": ["China", "India", "Japan", "South Korea", "ASEAN", "Australia", "Rest of Asia Pacific"],
-  "Latin America": ["Brazil", "Argentina", "Mexico", "Rest of Latin America"],
-  "Middle East & Africa": ["GCC", "South Africa", "Rest of Middle East & Africa"]
+  "Europe": ["U.K.", "Germany", "Italy", "France", "Spain", "Russia", "Rest of Europe"]
 };
 
 // New segment definitions with market share splits (proportions within each segment type)
 const segmentTypes = {
-  "By Type": {
-    "Sub-Normothermic Perfusion (20–34°C)": 0.55,
-    "Warm or Normothermic Perfusion (35–37°C)": 0.45
+  "By Offering": {
+    "Equipment (Instruments, Systems, Accessories)": 0.45,
+    "Services (Inspection, Testing, Integrity Management, Training)": 0.38,
+    "Software (Acquisition, Analysis, Reporting, Asset Data Platforms)": 0.17
   },
-  "By Organ Type": {
-    "Liver": 0.35,
-    "Heart": 0.22,
-    "Lung": 0.18,
-    "Kidney": 0.15,
-    "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": 0.10
+  "By NDT Method": {
+    "Ultrasonic Testing (UT)": 0.28,
+    "Radiographic Testing (RT) (X-ray/gamma)": 0.20,
+    "Optical Coherence Tomography (OCT)": 0.08,
+    "Computed Tomography (Industrial CT)": 0.12,
+    "Eddy Current Testing (ECT)": 0.14,
+    "Magnetic Flux Leakage (MFL)": 0.08,
+    "Others (Magnetic Particle Testing (MT), Liquid Penetrant Testing (PT), Infrared Thermography (IRT), etc.)": 0.10
   },
-  "Application / Use Case": {
-    "Organ Preservation": 0.30,
-    "Viability Assessment": 0.25,
-    "Physiologic Transport": 0.20,
-    "Reconditioning Marginal Organs": 0.15,
-    "Others (Research Use / Protocol development)": 0.10
+  "By Inspection Object": {
+    "Welds & Joints": 0.18,
+    "Castings & Forgings": 0.12,
+    "Pipelines & Piping": 0.16,
+    "Pressure Vessels & Tanks": 0.13,
+    "Structural Components (Steel/Concrete Composites)": 0.12,
+    "Rotating Equipment (Turbines, Shafts)": 0.11,
+    "Composites (CFRP/GFRP)": 0.09,
+    "Electronics and PCBs & Micro-features": 0.09
   },
-  "By End User": {
-    "Hospitals & Clinics": 0.40,
-    "Specialty Clinic/Centers": 0.25,
-    "Transplant Centers": 0.25,
-    "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": 0.10
+  "By Deployment Environment": {
+    "In-line and In-process (Production QA)": 0.40,
+    "On-site Field Inspection (In-service Assets)": 0.38,
+    "Laboratory and Metrology Center": 0.22
   }
 };
 
 // Regional base values (USD Million) for 2021 - total market per region
-// Global Normothermic Machine Perfusion market ~$300M in 2021, growing ~12% CAGR
+// Global NDT (Non-Destructive Testing) market ~$300M in 2021, growing ~12% CAGR
 const regionBaseValues = {
-  "North America": 120,
-  "Europe": 90,
-  "Asia Pacific": 50,
-  "Latin America": 20,
-  "Middle East & Africa": 15
+  "Europe": 90
 };
 
 // Country share within region (must sum to ~1.0)
 const countryShares = {
-  "North America": { "U.S.": 0.82, "Canada": 0.18 },
-  "Europe": { "U.K.": 0.18, "Germany": 0.22, "Italy": 0.12, "France": 0.16, "Spain": 0.10, "Russia": 0.08, "Rest of Europe": 0.14 },
-  "Asia Pacific": { "China": 0.28, "India": 0.12, "Japan": 0.25, "South Korea": 0.12, "ASEAN": 0.10, "Australia": 0.07, "Rest of Asia Pacific": 0.06 },
-  "Latin America": { "Brazil": 0.45, "Argentina": 0.15, "Mexico": 0.25, "Rest of Latin America": 0.15 },
-  "Middle East & Africa": { "GCC": 0.45, "South Africa": 0.25, "Rest of Middle East & Africa": 0.30 }
+  "Europe": { "U.K.": 0.18, "Germany": 0.22, "Italy": 0.12, "France": 0.16, "Spain": 0.10, "Russia": 0.08, "Rest of Europe": 0.14 }
 };
 
 // Growth rates (CAGR) per region - slightly different for variety
 const regionGrowthRates = {
-  "North America": 0.115,
-  "Europe": 0.108,
-  "Asia Pacific": 0.145,
-  "Latin America": 0.125,
-  "Middle East & Africa": 0.118
+  "Europe": 0.108
 };
 
 // Segment-specific growth multipliers (relative to regional base CAGR)
 const segmentGrowthMultipliers = {
-  "By Type": {
-    "Sub-Normothermic Perfusion (20–34°C)": 0.95,
-    "Warm or Normothermic Perfusion (35–37°C)": 1.07
+  "By Offering": {
+    "Equipment (Instruments, Systems, Accessories)": 0.95,
+    "Services (Inspection, Testing, Integrity Management, Training)": 1.08,
+    "Software (Acquisition, Analysis, Reporting, Asset Data Platforms)": 1.22
   },
-  "By Organ Type": {
-    "Liver": 1.08,
-    "Heart": 1.05,
-    "Lung": 1.12,
-    "Kidney": 0.95,
-    "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": 1.20
+  "By NDT Method": {
+    "Ultrasonic Testing (UT)": 1.10,
+    "Radiographic Testing (RT) (X-ray/gamma)": 0.92,
+    "Optical Coherence Tomography (OCT)": 1.25,
+    "Computed Tomography (Industrial CT)": 1.18,
+    "Eddy Current Testing (ECT)": 1.05,
+    "Magnetic Flux Leakage (MFL)": 0.98,
+    "Others (Magnetic Particle Testing (MT), Liquid Penetrant Testing (PT), Infrared Thermography (IRT), etc.)": 1.02
   },
-  "Application / Use Case": {
-    "Organ Preservation": 0.92,
-    "Viability Assessment": 1.15,
-    "Physiologic Transport": 1.05,
-    "Reconditioning Marginal Organs": 1.18,
-    "Others (Research Use / Protocol development)": 1.10
+  "By Inspection Object": {
+    "Welds & Joints": 1.05,
+    "Castings & Forgings": 0.95,
+    "Pipelines & Piping": 1.12,
+    "Pressure Vessels & Tanks": 1.08,
+    "Structural Components (Steel/Concrete Composites)": 1.02,
+    "Rotating Equipment (Turbines, Shafts)": 1.06,
+    "Composites (CFRP/GFRP)": 1.20,
+    "Electronics and PCBs & Micro-features": 1.18
   },
-  "By End User": {
-    "Hospitals & Clinics": 0.98,
-    "Specialty Clinic/Centers": 1.10,
-    "Transplant Centers": 1.08,
-    "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": 1.05
+  "By Deployment Environment": {
+    "In-line and In-process (Production QA)": 1.15,
+    "On-site Field Inspection (In-service Assets)": 0.98,
+    "Laboratory and Metrology Center": 1.05
   }
 };
 
-// Volume multiplier: units per USD Million (rough: ~500 units per $1M for perfusion devices)
+// Volume multiplier: units per USD Million (rough: ~480 units per $1M for NDT equipment)
 const volumePerMillionUSD = 480;
 
 // Seeded pseudo-random for reproducibility
@@ -199,5 +193,5 @@ fs.writeFileSync(path.join(outDir, 'volume.json'), JSON.stringify(volumeData, nu
 console.log('Generated value.json and volume.json successfully');
 console.log('Value geographies:', Object.keys(valueData).length);
 console.log('Volume geographies:', Object.keys(volumeData).length);
-console.log('Segment types:', Object.keys(valueData['North America']));
-console.log('Sample - North America, By Type:', JSON.stringify(valueData['North America']['By Type'], null, 2));
+console.log('Segment types:', Object.keys(valueData['Europe']));
+console.log('Sample - Europe, By Offering:', JSON.stringify(valueData['Europe']['By Offering'], null, 2));
