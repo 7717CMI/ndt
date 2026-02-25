@@ -5,198 +5,75 @@ import { ChevronDown, ChevronUp } from 'lucide-react'
 
 interface CustomerData {
   // Customer Information
-  sNo: number
-  customerPlantOrganizationName: string
-  parentGroupHoldingCompany: string
+  customerName: string
+  companyName: string
   country: string
-  cityIndustrialCluster: string
-  endUseIndustry: string
-  facilityType: string
-  // Product/Door Information
-  primaryDoorType: string
-  automationLevel: string
-  material: string
-  installedIndustrialDoorBase: string
+  typeOfBusiness: string
+  riskInvolvedSpecificToNDT: string
+  otherKeyInsights: string
   // Contact Details
   keyContactPerson: string
-  designation: string
+  designationRole: string
   emailAddress: string
-  phoneNumber: string
+  phoneWhatsAppNumber: string
   linkedInProfile: string
   websiteUrl: string
-  // Needs & Pain Points
-  primaryNeedFocus: string
-  keyProductNeeds: string
-  keyServiceNeeds: string
-  // Purchasing Behaviour (for Proposition 3)
+  // Threat Exposure & Risk Drivers (Proposition 2+)
+  typesOfThreatsFailureDrivers: string
+  pastIncidentsRecentTriggers: string
+  othersAssetFailureRisk: string
+  // Purchasing Behaviour (Proposition 2+)
   decisionMakers: string
-  currentSupplierSetup: string
-  currentMaintenanceModel: string
-  // Opportunity & Project Status (for Proposition 3)
-  priorityLevel: string
-  expectedOpportunitySize: string
-  plannedProjects: string
-  // CMI Insights (for Proposition 3)
+  procurementMethod: string
+  approxBudget: string
+  // Service Requirements (Proposition 3)
+  typeOfNDTRequired: string
+  serviceIntensity: string
+  preferredContractDuration: string
+  technologyExpectations: string
+  otherKeyDetails: string
+  // CMI Insights (Proposition 3)
   customerBenchmarkingSummary: string
+  additionalCommentsByCMI: string
 }
 
-// Sample data for Industrial Door Industry
-const sampleCustomerData: CustomerData[] = [
-  {
-    sNo: 1,
-    customerPlantOrganizationName: 'Tata Steel - Jamshedpur Plant',
-    parentGroupHoldingCompany: 'Tata Group',
-    country: 'India',
-    cityIndustrialCluster: 'Jamshedpur Industrial Zone',
-    endUseIndustry: 'Steel Manufacturing',
-    facilityType: 'Manufacturing Plant',
-    primaryDoorType: 'High-Speed Rolling Doors',
-    automationLevel: 'Fully Automated',
-    material: 'Steel with Insulated Panels',
-    installedIndustrialDoorBase: '45 doors / 12 bays / 4m x 5m',
-    keyContactPerson: 'Rajesh Kumar',
-    designation: 'Plant Manager - Facilities',
-    emailAddress: 'r.kumar@tatasteel.com',
-    phoneNumber: '+91 98765 43210',
-    linkedInProfile: 'linkedin.com/in/rajeshkumar-tata',
-    websiteUrl: 'www.tatasteel.com',
-    primaryNeedFocus: 'Products',
-    keyProductNeeds: 'High-speed doors, insulation, safety sensors',
-    keyServiceNeeds: 'Installation, AMC, emergency repair',
-    decisionMakers: 'Plant Manager, Maintenance Head, Procurement',
-    currentSupplierSetup: 'OEM / Multi-vendor',
-    currentMaintenanceModel: 'Mixed',
-    priorityLevel: 'High',
-    expectedOpportunitySize: 'Large (₹50L+)',
-    plannedProjects: 'Plant expansion, Safety compliance retrofit',
-    customerBenchmarkingSummary: 'High potential - Strategic account'
-  },
-  {
-    sNo: 2,
-    customerPlantOrganizationName: 'Amazon Fulfillment Center',
-    parentGroupHoldingCompany: 'Amazon Inc.',
-    country: 'India',
-    cityIndustrialCluster: 'Bhiwandi Logistics Hub',
-    endUseIndustry: 'E-commerce & Logistics',
-    facilityType: 'Warehouse / Distribution Center',
-    primaryDoorType: 'Dock Levelers & Sectional Doors',
-    automationLevel: 'Semi-Automated',
-    material: 'Insulated Steel Panels',
-    installedIndustrialDoorBase: '120 doors / 48 bays / 3m x 4m',
-    keyContactPerson: 'Priya Sharma',
-    designation: 'Operations Manager',
-    emailAddress: 'p.sharma@amazon.com',
-    phoneNumber: '+91 98234 56789',
-    linkedInProfile: 'linkedin.com/in/priyasharma-amazon',
-    websiteUrl: 'www.amazon.in',
-    primaryNeedFocus: 'Both',
-    keyProductNeeds: 'Dock doors, loading bay equipment, seals',
-    keyServiceNeeds: 'Installation, maintenance, AMC, rapid repair',
-    decisionMakers: 'Operations Manager, Facility Manager, Procurement',
-    currentSupplierSetup: 'Multi-vendor / EPC',
-    currentMaintenanceModel: 'Outsourced',
-    priorityLevel: 'High',
-    expectedOpportunitySize: 'Large (₹75L+)',
-    plannedProjects: 'New fulfillment center, Automation upgrade',
-    customerBenchmarkingSummary: 'High potential - Large fleet'
-  },
-  {
-    sNo: 3,
-    customerPlantOrganizationName: 'Nestle India - Nanjangud Factory',
-    parentGroupHoldingCompany: 'Nestle S.A.',
-    country: 'India',
-    cityIndustrialCluster: 'Nanjangud Food Processing Zone',
-    endUseIndustry: 'Food & Beverage',
-    facilityType: 'Food Processing Plant',
-    primaryDoorType: 'Hygienic High-Speed Doors',
-    automationLevel: 'Fully Automated',
-    material: 'Stainless Steel / PVC',
-    installedIndustrialDoorBase: '65 doors / 20 bays / 2.5m x 3m',
-    keyContactPerson: 'Amit Verma',
-    designation: 'Engineering Head',
-    emailAddress: 'a.verma@nestle.com',
-    phoneNumber: '+91 99887 65432',
-    linkedInProfile: 'linkedin.com/in/amitverma-nestle',
-    websiteUrl: 'www.nestle.in',
-    primaryNeedFocus: 'Products',
-    keyProductNeeds: 'Hygienic doors, clean room doors, air curtains',
-    keyServiceNeeds: 'Installation, scheduled maintenance, retrofit',
-    decisionMakers: 'Engineering Head, Quality Manager, Procurement',
-    currentSupplierSetup: 'OEM / Dealers',
-    currentMaintenanceModel: 'In-house',
-    priorityLevel: 'Medium',
-    expectedOpportunitySize: 'Medium (₹25-50L)',
-    plannedProjects: 'Compliance upgrade, Capacity expansion',
-    customerBenchmarkingSummary: 'High potential - Premium segment'
-  },
-  {
-    sNo: 4,
-    customerPlantOrganizationName: 'Maruti Suzuki - Manesar Plant',
-    parentGroupHoldingCompany: 'Suzuki Motor Corporation',
-    country: 'India',
-    cityIndustrialCluster: 'Manesar Automotive Hub',
-    endUseIndustry: 'Automotive Manufacturing',
-    facilityType: 'Assembly Plant',
-    primaryDoorType: 'High-Speed & Sectional Doors',
-    automationLevel: 'Fully Automated',
-    material: 'Galvanized Steel',
-    installedIndustrialDoorBase: '200 doors / 60 bays / Various sizes',
-    keyContactPerson: 'Suresh Nair',
-    designation: 'VP - Plant Engineering',
-    emailAddress: 's.nair@maruti.co.in',
-    phoneNumber: '+91 98102 34567',
-    linkedInProfile: 'linkedin.com/in/sureshnair-maruti',
-    websiteUrl: 'www.marutisuzuki.com',
-    primaryNeedFocus: 'Both',
-    keyProductNeeds: 'Paint booth doors, assembly line doors, safety doors',
-    keyServiceNeeds: 'AMC, emergency repair, retrofit, installation',
-    decisionMakers: 'VP Engineering, Maintenance Head, Central Procurement',
-    currentSupplierSetup: 'OEM / Multi-vendor',
-    currentMaintenanceModel: 'Mixed',
-    priorityLevel: 'High',
-    expectedOpportunitySize: 'Large (₹1Cr+)',
-    plannedProjects: 'New model line, Automation upgrade',
-    customerBenchmarkingSummary: 'High potential - Strategic'
-  },
-  {
-    sNo: 5,
-    customerPlantOrganizationName: 'DHL Supply Chain - Cold Storage',
-    parentGroupHoldingCompany: 'Deutsche Post DHL Group',
-    country: 'India',
-    cityIndustrialCluster: 'Pune Logistics Park',
-    endUseIndustry: 'Cold Chain Logistics',
-    facilityType: 'Cold Storage Facility',
-    primaryDoorType: 'Cold Room Doors & Air Curtains',
-    automationLevel: 'Semi-Automated',
-    material: 'Insulated Panels / PU Core',
-    installedIndustrialDoorBase: '35 doors / 15 bays / 2m x 3m',
-    keyContactPerson: 'Ankit Jain',
-    designation: 'Facility Manager',
-    emailAddress: 'a.jain@dhl.com',
-    phoneNumber: '+91 97654 32109',
-    linkedInProfile: 'linkedin.com/in/ankitjain-dhl',
-    websiteUrl: 'www.dhl.com',
-    primaryNeedFocus: 'Services',
-    keyProductNeeds: 'Cold room doors, strip curtains, seals',
-    keyServiceNeeds: 'Maintenance, emergency repair, AMC',
-    decisionMakers: 'Facility Manager, Operations Head, Procurement',
-    currentSupplierSetup: 'Dealers / EPC',
-    currentMaintenanceModel: 'Outsourced',
-    priorityLevel: 'Medium',
-    expectedOpportunitySize: 'Medium (₹20-40L)',
-    plannedProjects: 'Cold chain expansion, Retrofit',
-    customerBenchmarkingSummary: 'High potential - Growing segment'
-  }
-]
+// Sample data for NDT market with placeholder "xx" values
+const sampleCustomerData: CustomerData[] = Array.from({ length: 9 }, (_, i) => ({
+  customerName: `Customer ${i + 1}`,
+  companyName: 'xx',
+  country: 'xx',
+  typeOfBusiness: 'xx',
+  riskInvolvedSpecificToNDT: 'xx',
+  otherKeyInsights: 'xx',
+  keyContactPerson: 'xx',
+  designationRole: 'xx',
+  emailAddress: 'xx',
+  phoneWhatsAppNumber: 'xx',
+  linkedInProfile: 'xx',
+  websiteUrl: 'xx',
+  typesOfThreatsFailureDrivers: 'xx',
+  pastIncidentsRecentTriggers: 'xx',
+  othersAssetFailureRisk: 'xx',
+  decisionMakers: 'xx',
+  procurementMethod: 'xx',
+  approxBudget: 'xx',
+  typeOfNDTRequired: 'xx',
+  serviceIntensity: 'xx',
+  preferredContractDuration: 'xx',
+  technologyExpectations: 'xx',
+  otherKeyDetails: 'xx',
+  customerBenchmarkingSummary: 'xx',
+  additionalCommentsByCMI: 'xx',
+}))
 
-interface PrepositionProps {
+interface AccordionProps {
   title: string
   isOpen: boolean
   onToggle: () => void
   children: React.ReactNode
 }
 
-function Preposition({ title, isOpen, onToggle, children }: PrepositionProps) {
+function Accordion({ title, isOpen, onToggle, children }: AccordionProps) {
   return (
     <div className="border border-gray-200 rounded-lg mb-4">
       <button
@@ -225,81 +102,99 @@ interface CustomerIntelligenceDatabaseProps {
 }
 
 export default function CustomerIntelligenceDatabase({ title }: CustomerIntelligenceDatabaseProps) {
-  const [openPreposition, setOpenPreposition] = useState<number | null>(1)
+  const [openProposition, setOpenProposition] = useState<number | null>(1)
 
-  const togglePreposition = (num: number) => {
-    setOpenPreposition(openPreposition === num ? null : num)
+  const toggleProposition = (num: number) => {
+    setOpenProposition(openProposition === num ? null : num)
   }
 
-  // Preposition 1 Table - Customer Information + Contact Details
-  const renderPreposition1Table = () => (
+  // Shared cell styles
+  const thCustomerInfo = "bg-[#FFF0E0] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black"
+  const thContactDetails = "bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black"
+  const thThreatExposure = "bg-[#E8D0F0] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black"
+  const thPurchasing = "bg-[#D0F0D0] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black"
+  const thServiceReq = "bg-[#FFF0E0] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black"
+  const thCMI = "bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black"
+  const tdBase = "border border-gray-300 px-3 py-2 text-sm text-black"
+
+  // ── Customer Information header cells (shared across all propositions)
+  const renderCustomerInfoHeaders = () => (
+    <>
+      <th className={`${thCustomerInfo} min-w-[120px]`}>Customer Name</th>
+      <th className={`${thCustomerInfo} min-w-[130px]`}>Company Name</th>
+      <th className={`${thCustomerInfo} min-w-[100px]`}>Country</th>
+      <th className={`${thCustomerInfo} min-w-[130px]`}>Type of Business</th>
+      <th className={`${thCustomerInfo} min-w-[150px]`}>Risk Involved Specific to NDT</th>
+      <th className={`${thCustomerInfo} min-w-[180px]`}>
+        <div>Other Key Insights</div>
+        <div className="font-normal text-[10px] text-gray-600">(operating footprint, asset age/criticality, estimated annual)</div>
+      </th>
+    </>
+  )
+
+  // ── Contact Details header cells (shared across all propositions)
+  const renderContactDetailsHeaders = () => (
+    <>
+      <th className={`${thContactDetails} min-w-[130px]`}>Key Contact Person</th>
+      <th className={`${thContactDetails} min-w-[130px]`}>Designation/Role</th>
+      <th className={`${thContactDetails} min-w-[150px]`}>Email Address</th>
+      <th className={`${thContactDetails} min-w-[140px]`}>Phone/WhatsApp Number</th>
+      <th className={`${thContactDetails} min-w-[140px]`}>LinkedIn Profile</th>
+      <th className={`${thContactDetails} min-w-[120px]`}>Website URL</th>
+    </>
+  )
+
+  // ── Customer Information data cells
+  const renderCustomerInfoCells = (c: CustomerData) => (
+    <>
+      <td className={tdBase}>{c.customerName}</td>
+      <td className={tdBase}>{c.companyName}</td>
+      <td className={tdBase}>{c.country}</td>
+      <td className={tdBase}>{c.typeOfBusiness}</td>
+      <td className={tdBase}>{c.riskInvolvedSpecificToNDT}</td>
+      <td className={tdBase}>{c.otherKeyInsights}</td>
+    </>
+  )
+
+  // ── Contact Details data cells
+  const renderContactDetailsCells = (c: CustomerData) => (
+    <>
+      <td className={tdBase}>{c.keyContactPerson}</td>
+      <td className={tdBase}>{c.designationRole}</td>
+      <td className={tdBase}>{c.emailAddress}</td>
+      <td className={tdBase}>{c.phoneWhatsAppNumber}</td>
+      <td className={tdBase}>{c.linkedInProfile}</td>
+      <td className={tdBase}>{c.websiteUrl}</td>
+    </>
+  )
+
+  // ═══════════════════════════════════════
+  // Proposition 1: Customer Information + Contact Details
+  // ═══════════════════════════════════════
+  const renderProposition1Table = () => (
     <div className="overflow-x-auto">
       <table className="min-w-full border-collapse">
         <thead>
+          {/* Group headers */}
           <tr>
-            <th colSpan={7} className="bg-[#E8C4A0] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+            <th colSpan={6} className="bg-[#E8C4A0] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
               Customer Information
             </th>
             <th colSpan={6} className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
               Contact Details
             </th>
           </tr>
-          <tr className="bg-gray-100">
-            {/* Customer Information */}
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[60px]">
-              S.No.
-            </th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
-              Customer / Plant / Organization Name
-            </th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">
-              Parent Group / Holding Company
-            </th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[100px]">
-              Country
-            </th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">
-              City / Industrial Cluster
-            </th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">
-              End-use Industry
-            </th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[130px]">
-              Facility Type
-            </th>
-            {/* Contact Details */}
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[130px]">Key Contact Person</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[150px]">Designation / Department</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[150px]">Email Address</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[140px]">Phone/ WhatsApp Number</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[150px]">LinkedIn Profile</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[130px]">Website URL</th>
+          {/* Column headers */}
+          <tr>
+            {renderCustomerInfoHeaders()}
+            {renderContactDetailsHeaders()}
           </tr>
         </thead>
         <tbody>
           {sampleCustomerData.map((customer, index) => (
             <tr key={index} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-              {/* Customer Information */}
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black text-center">{customer.sNo}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.customerPlantOrganizationName}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.parentGroupHoldingCompany}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.country}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.cityIndustrialCluster}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.endUseIndustry}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.facilityType}</td>
-              {/* Contact Details */}
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.keyContactPerson}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.designation}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-blue-600 hover:underline">
-                <a href={`mailto:${customer.emailAddress}`}>{customer.emailAddress}</a>
-              </td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.phoneNumber}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-blue-600 hover:underline">
-                <a href={`https://${customer.linkedInProfile}`} target="_blank" rel="noopener noreferrer">{customer.linkedInProfile}</a>
-              </td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-blue-600 hover:underline">
-                <a href={`https://${customer.websiteUrl}`} target="_blank" rel="noopener noreferrer">{customer.websiteUrl}</a>
-              </td>
+              {renderCustomerInfoCells(customer)}
+              {renderContactDetailsCells(customer)}
             </tr>
           ))}
         </tbody>
@@ -307,213 +202,173 @@ export default function CustomerIntelligenceDatabase({ title }: CustomerIntellig
     </div>
   )
 
-  // Preposition 2 Table - Customer Information + Contact Details + Needs & Pain Points
-  const renderPreposition2Table = () => (
+  // ═══════════════════════════════════════
+  // Proposition 2: Prop 1 + Threat Exposure & Risk Drivers + Purchasing Behaviour
+  // ═══════════════════════════════════════
+  const renderProposition2Table = () => (
     <div className="overflow-x-auto">
       <table className="min-w-full border-collapse">
         <thead>
+          {/* Group headers */}
           <tr>
-            <th colSpan={7} className="bg-[#E8C4A0] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+            <th colSpan={6} className="bg-[#E8C4A0] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
               Customer Information
             </th>
             <th colSpan={6} className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
               Contact Details
             </th>
-            <th colSpan={3} className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
-              Needs & Pain Points
+            <th colSpan={3} className="bg-[#C8A2C8] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+              Threat Exposure &amp; Risk Drivers
             </th>
-          </tr>
-          <tr className="bg-gray-100">
-            {/* Customer Information */}
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[60px]">S.No.</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">Customer / Plant / Organization Name</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">Parent Group / Holding Company</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[100px]">Country</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">City / Industrial Cluster</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">End-use Industry</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[130px]">Facility Type</th>
-            {/* Contact Details */}
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[130px]">Key Contact Person</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[150px]">Designation / Department</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[150px]">Email Address</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[140px]">Phone/ WhatsApp Number</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[150px]">LinkedIn Profile</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[130px]">Website URL</th>
-            {/* Needs & Pain Points */}
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">
-              <div>Primary Need Focus</div>
-              <div className="font-normal text-[10px] text-gray-600">(Products / Services / Both)</div>
-            </th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
-              <div>Key Product Needs</div>
-              <div className="font-normal text-[10px] text-gray-600">(doors, automation, safety, insulation, seals, etc.)</div>
-            </th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[220px]">
-              <div>Key Service Needs</div>
-              <div className="font-normal text-[10px] text-gray-600">(installation, maintenance, AMC, repair, retrofit, etc.)</div>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {sampleCustomerData.map((customer, index) => (
-            <tr key={index} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-              {/* Customer Information */}
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black text-center">{customer.sNo}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.customerPlantOrganizationName}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.parentGroupHoldingCompany}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.country}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.cityIndustrialCluster}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.endUseIndustry}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.facilityType}</td>
-              {/* Contact Details */}
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.keyContactPerson}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.designation}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-blue-600 hover:underline">
-                <a href={`mailto:${customer.emailAddress}`}>{customer.emailAddress}</a>
-              </td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.phoneNumber}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-blue-600 hover:underline">
-                <a href={`https://${customer.linkedInProfile}`} target="_blank" rel="noopener noreferrer">{customer.linkedInProfile}</a>
-              </td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-blue-600 hover:underline">
-                <a href={`https://${customer.websiteUrl}`} target="_blank" rel="noopener noreferrer">{customer.websiteUrl}</a>
-              </td>
-              {/* Needs & Pain Points */}
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.primaryNeedFocus}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.keyProductNeeds}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.keyServiceNeeds}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-
-  // Preposition 3 Table - Customer Information + Contact Details + Needs & Pain Points + Purchasing Behaviour + Opportunity & Project Status + CMI Insights
-  const renderPreposition3Table = () => (
-    <div className="overflow-x-auto">
-      <table className="min-w-full border-collapse">
-        <thead>
-          <tr>
-            <th colSpan={7} className="bg-[#E8C4A0] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
-              Customer Information
-            </th>
-            <th colSpan={6} className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
-              Contact Details
-            </th>
-            <th colSpan={3} className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
-              Needs & Pain Points
-            </th>
-            <th colSpan={3} className="bg-[#9370DB] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-white">
+            <th colSpan={3} className="bg-[#90EE90] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
               Purchasing Behaviour
             </th>
-            <th colSpan={3} className="bg-[#D4A574] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
-              Opportunity & Project Status
+          </tr>
+          {/* Column headers */}
+          <tr>
+            {renderCustomerInfoHeaders()}
+            {renderContactDetailsHeaders()}
+            {/* Threat Exposure & Risk Drivers */}
+            <th className={`${thThreatExposure} min-w-[150px]`}>
+              <div>Types of Threats / Failure Drivers</div>
             </th>
-            <th colSpan={1} className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+            <th className={`${thThreatExposure} min-w-[150px]`}>
+              <div>Past Incidents or Recent Triggers</div>
+            </th>
+            <th className={`${thThreatExposure} min-w-[180px]`}>
+              <div>Others</div>
+              <div className="font-normal text-[10px] text-gray-600">(Asset Failure Risk, Safety Risk, Environmental Risk, etc.)</div>
+            </th>
+            {/* Purchasing Behaviour */}
+            <th className={`${thPurchasing} min-w-[160px]`}>
+              <div>Decision-makers</div>
+              <div className="font-normal text-[10px] text-gray-600">(CSO, CISO, and Others)</div>
+            </th>
+            <th className={`${thPurchasing} min-w-[140px]`}>Procurement Method</th>
+            <th className={`${thPurchasing} min-w-[120px]`}>Approx. Budget</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sampleCustomerData.map((customer, index) => (
+            <tr key={index} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+              {renderCustomerInfoCells(customer)}
+              {renderContactDetailsCells(customer)}
+              {/* Threat Exposure & Risk Drivers */}
+              <td className={tdBase}>{customer.typesOfThreatsFailureDrivers}</td>
+              <td className={tdBase}>{customer.pastIncidentsRecentTriggers}</td>
+              <td className={tdBase}>{customer.othersAssetFailureRisk}</td>
+              {/* Purchasing Behaviour */}
+              <td className={tdBase}>{customer.decisionMakers}</td>
+              <td className={tdBase}>{customer.procurementMethod}</td>
+              <td className={tdBase}>{customer.approxBudget}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+
+  // ═══════════════════════════════════════
+  // Proposition 3: Prop 2 + Service Requirements + CMI Insights
+  // ═══════════════════════════════════════
+  const renderProposition3Table = () => (
+    <div className="overflow-x-auto">
+      <table className="min-w-full border-collapse">
+        <thead>
+          {/* Group headers */}
+          <tr>
+            <th colSpan={6} className="bg-[#E8C4A0] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+              Customer Information
+            </th>
+            <th colSpan={6} className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+              Contact Details
+            </th>
+            <th colSpan={3} className="bg-[#C8A2C8] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+              Threat Exposure &amp; Risk Drivers
+            </th>
+            <th colSpan={3} className="bg-[#90EE90] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+              Purchasing Behaviour
+            </th>
+            <th colSpan={5} className="bg-[#E8C4A0] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
+              Service Requirements
+            </th>
+            <th colSpan={2} className="bg-[#87CEEB] border border-gray-300 px-3 py-2 text-center text-sm font-semibold text-black">
               CMI Insights
             </th>
           </tr>
-          <tr className="bg-gray-100">
-            {/* Customer Information */}
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[60px]">S.No.</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">Customer / Plant / Organization Name</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">Parent Group / Holding Company</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[100px]">Country</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">City / Industrial Cluster</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">End-use Industry</th>
-            <th className="bg-[#FFF8DC] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[130px]">Facility Type</th>
-            {/* Contact Details */}
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[130px]">Key Contact Person</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[150px]">Designation / Department</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[150px]">Email Address</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[140px]">Phone/ WhatsApp Number</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[150px]">LinkedIn Profile</th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black whitespace-nowrap min-w-[130px]">Website URL</th>
-            {/* Needs & Pain Points */}
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[150px]">
-              <div>Primary Need Focus</div>
-              <div className="font-normal text-[10px] text-gray-600">(Products / Services / Both)</div>
+          {/* Column headers */}
+          <tr>
+            {renderCustomerInfoHeaders()}
+            {renderContactDetailsHeaders()}
+            {/* Threat Exposure & Risk Drivers */}
+            <th className={`${thThreatExposure} min-w-[150px]`}>
+              <div>Types of Threats / Failure Drivers</div>
             </th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
-              <div>Key Product Needs</div>
-              <div className="font-normal text-[10px] text-gray-600">(doors, automation, safety, insulation, seals, etc.)</div>
+            <th className={`${thThreatExposure} min-w-[150px]`}>
+              <div>Past Incidents or Recent Triggers</div>
             </th>
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[220px]">
-              <div>Key Service Needs</div>
-              <div className="font-normal text-[10px] text-gray-600">(installation, maintenance, AMC, repair, retrofit, etc.)</div>
+            <th className={`${thThreatExposure} min-w-[180px]`}>
+              <div>Others</div>
+              <div className="font-normal text-[10px] text-gray-600">(Asset Failure Risk, Safety Risk, Environmental Risk, etc.)</div>
             </th>
             {/* Purchasing Behaviour */}
-            <th className="bg-[#DDA0DD] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
-              <div>Decision Makers</div>
-              <div className="font-normal text-[10px] text-gray-600">(facility manager, maintenance head, procurement, etc.)</div>
+            <th className={`${thPurchasing} min-w-[160px]`}>
+              <div>Decision-makers</div>
+              <div className="font-normal text-[10px] text-gray-600">(CSO, CISO, and Others)</div>
             </th>
-            <th className="bg-[#DDA0DD] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
-              <div>Current Supplier Setup</div>
-              <div className="font-normal text-[10px] text-gray-600">(OEM / dealers / EPC / multi-vendor / in-house)</div>
+            <th className={`${thPurchasing} min-w-[140px]`}>Procurement Method</th>
+            <th className={`${thPurchasing} min-w-[120px]`}>Approx. Budget</th>
+            {/* Service Requirements */}
+            <th className={`${thServiceReq} min-w-[140px]`}>Type of NDT Required</th>
+            <th className={`${thServiceReq} min-w-[150px]`}>
+              <div>Service Intensity</div>
+              <div className="font-normal text-[10px] text-gray-600">(Periodic, shutdown-based, etc.)</div>
             </th>
-            <th className="bg-[#DDA0DD] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
-              <div>Current Maintenance Model</div>
-              <div className="font-normal text-[10px] text-gray-600">(in-house / outsourced / mixed)</div>
+            <th className={`${thServiceReq} min-w-[160px]`}>
+              <div>Preferred Contract Duration</div>
+              <div className="font-normal text-[10px] text-gray-600">(Daily/Monthly/Yearly)</div>
             </th>
-            {/* Opportunity & Project Status */}
-            <th className="bg-[#DEB887] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
-              <div>Priority Level for Door Upgrade / Service</div>
-              <div className="font-normal text-[10px] text-gray-600">(Low / Medium / High)</div>
+            <th className={`${thServiceReq} min-w-[180px]`}>
+              <div>Technology Expectations</div>
+              <div className="font-normal text-[10px] text-gray-600">(Digital reports, corrosion trending, asset dashboards)</div>
             </th>
-            <th className="bg-[#DEB887] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[180px]">
-              <div>Expected Opportunity Size</div>
-              <div className="font-normal text-[10px] text-gray-600">(small / medium / large; or spend range)</div>
-            </th>
-            <th className="bg-[#DEB887] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[220px]">
-              <div>Planned Projects / Triggers</div>
-              <div className="font-normal text-[10px] text-gray-600">(expansion, retrofit, compliance, automation)</div>
+            <th className={`${thServiceReq} min-w-[180px]`}>
+              <div>Other Key Details</div>
+              <div className="font-normal text-[10px] text-gray-600">(certifications required, site access rules, safety permit conditions, rope)</div>
             </th>
             {/* CMI Insights */}
-            <th className="bg-[#B0E0E6] border border-gray-300 px-3 py-2 text-left text-xs font-semibold text-black min-w-[200px]">
+            <th className={`${thCMI} min-w-[180px]`}>
               <div>Customer Benchmarking Summary</div>
-              <div className="font-normal text-[10px] text-gray-600">(Potential Customers / Peer Group)</div>
+              <div className="font-normal text-[10px] text-gray-600">(covers: attractiveness, contract potential)</div>
+            </th>
+            <th className={`${thCMI} min-w-[180px]`}>
+              <div>Additional Comments / Notes by CMI Team</div>
+              <div className="font-normal text-[10px] text-gray-600">(covers: lead priority, pain points)</div>
             </th>
           </tr>
         </thead>
         <tbody>
           {sampleCustomerData.map((customer, index) => (
             <tr key={index} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-              {/* Customer Information */}
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black text-center">{customer.sNo}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.customerPlantOrganizationName}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.parentGroupHoldingCompany}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.country}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.cityIndustrialCluster}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.endUseIndustry}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.facilityType}</td>
-              {/* Contact Details */}
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.keyContactPerson}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.designation}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-blue-600 hover:underline">
-                <a href={`mailto:${customer.emailAddress}`}>{customer.emailAddress}</a>
-              </td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.phoneNumber}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-blue-600 hover:underline">
-                <a href={`https://${customer.linkedInProfile}`} target="_blank" rel="noopener noreferrer">{customer.linkedInProfile}</a>
-              </td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-blue-600 hover:underline">
-                <a href={`https://${customer.websiteUrl}`} target="_blank" rel="noopener noreferrer">{customer.websiteUrl}</a>
-              </td>
-              {/* Needs & Pain Points */}
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.primaryNeedFocus}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.keyProductNeeds}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.keyServiceNeeds}</td>
+              {renderCustomerInfoCells(customer)}
+              {renderContactDetailsCells(customer)}
+              {/* Threat Exposure & Risk Drivers */}
+              <td className={tdBase}>{customer.typesOfThreatsFailureDrivers}</td>
+              <td className={tdBase}>{customer.pastIncidentsRecentTriggers}</td>
+              <td className={tdBase}>{customer.othersAssetFailureRisk}</td>
               {/* Purchasing Behaviour */}
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.decisionMakers}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.currentSupplierSetup}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.currentMaintenanceModel}</td>
-              {/* Opportunity & Project Status */}
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.priorityLevel}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.expectedOpportunitySize}</td>
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.plannedProjects}</td>
+              <td className={tdBase}>{customer.decisionMakers}</td>
+              <td className={tdBase}>{customer.procurementMethod}</td>
+              <td className={tdBase}>{customer.approxBudget}</td>
+              {/* Service Requirements */}
+              <td className={tdBase}>{customer.typeOfNDTRequired}</td>
+              <td className={tdBase}>{customer.serviceIntensity}</td>
+              <td className={tdBase}>{customer.preferredContractDuration}</td>
+              <td className={tdBase}>{customer.technologyExpectations}</td>
+              <td className={tdBase}>{customer.otherKeyDetails}</td>
               {/* CMI Insights */}
-              <td className="border border-gray-300 px-3 py-2 text-sm text-black">{customer.customerBenchmarkingSummary}</td>
+              <td className={tdBase}>{customer.customerBenchmarkingSummary}</td>
+              <td className={tdBase}>{customer.additionalCommentsByCMI}</td>
             </tr>
           ))}
         </tbody>
@@ -523,31 +378,31 @@ export default function CustomerIntelligenceDatabase({ title }: CustomerIntellig
 
   return (
     <div className="w-full">
-      <h2 className="text-xl font-bold text-black mb-6">Customer Intelligence Database</h2>
+      <h2 className="text-xl font-bold text-black mb-6">{title || 'Customer Intelligence Database'}</h2>
 
-      <Preposition
+      <Accordion
         title="Proposition 1 - Basic"
-        isOpen={openPreposition === 1}
-        onToggle={() => togglePreposition(1)}
+        isOpen={openProposition === 1}
+        onToggle={() => toggleProposition(1)}
       >
-        {renderPreposition1Table()}
-      </Preposition>
+        {renderProposition1Table()}
+      </Accordion>
 
-      <Preposition
+      <Accordion
         title="Proposition 2 - Advanced"
-        isOpen={openPreposition === 2}
-        onToggle={() => togglePreposition(2)}
+        isOpen={openProposition === 2}
+        onToggle={() => toggleProposition(2)}
       >
-        {renderPreposition2Table()}
-      </Preposition>
+        {renderProposition2Table()}
+      </Accordion>
 
-      <Preposition
+      <Accordion
         title="Proposition 3 - Premium"
-        isOpen={openPreposition === 3}
-        onToggle={() => togglePreposition(3)}
+        isOpen={openProposition === 3}
+        onToggle={() => toggleProposition(3)}
       >
-        {renderPreposition3Table()}
-      </Preposition>
+        {renderProposition3Table()}
+      </Accordion>
     </div>
   )
 }
